@@ -2,7 +2,6 @@ import flet as ft
 from UI.view import View
 from model.model import Model
 
-
 class Controller:
     def __init__(self, view: View, model: Model):
         self._view = view
@@ -25,6 +24,8 @@ class Controller:
         # costruisce il grafo con il model
         self._model.build_graph(year_n)
 
+
+
         # aggiorna l'area risultati
         self._view.lista_visualizzazione.controls.clear()
         num_cc = self._model.get_num_connected_components()
@@ -38,6 +39,8 @@ class Controller:
                 # n è un oggetto Stazione
                 grado = self._model.get_num_neighbors(n)
                 self._view.lista_visualizzazione.controls.append(ft.Text(f"{n} -- {grado} vicini."))
+
+        '''parte 2'''
 
         # abilita dropdown e bottone raggiungibili (se erano disabilitati)
         self._view.dd_stazione.disabled = False
@@ -58,7 +61,7 @@ class Controller:
         raggiungibili = self._model.get_reachable(self._current_stazione)
         self._view.lista_visualizzazione.controls.clear()
         self._view.lista_visualizzazione.controls.append(
-            ft.Text(f"Da '{self._current_stazione.nome}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
+            ft.Text(f"Da '{self._current_stazione.id} - {self._current_stazione.nome}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
         for s in raggiungibili:
             self._view.lista_visualizzazione.controls.append(ft.Text(f"{s}"))
 
@@ -72,7 +75,7 @@ class Controller:
         if nodes is not None:
             for s in nodes:
                 # key = id della stazione (come stringa), text = nome mostrato
-                self._view.dd_stazione.options.append(ft.dropdown.Option(key=str(s.id), text=s.nome))
+                self._view.dd_stazione.options.append(ft.dropdown.Option(key=str(s.id), text= f'{s.id} - {s.nome}'))
 
         self._view.dd_stazione.update()
 
